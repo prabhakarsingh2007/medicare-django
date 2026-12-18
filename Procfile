@@ -1,1 +1,1 @@
-web: gunicorn --chdir MedixoCare MedixoCare.wsgi
+web: gunicorn --chdir medicare medicare.wsgi

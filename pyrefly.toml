@@ -8,7 +8,7 @@ python_interpreter = ".venv/Scripts/python.exe"
 # so imports like `from accounts.models import X` resolve correctly
 search_path = [
     ".",
-    "MedixoCare",
+    "medicare",
 ]
 
 # Exclude non-source directories from type checking
