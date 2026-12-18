@@ -4,7 +4,7 @@
   "venv": ".venv",
   "pythonVersion": "3.12",
   "include": [
-    "medicare"
+    "MedixoCare"
   ],
   "exclude": [
     ".venv",
@@ -14,7 +14,7 @@
     "**/__pycache__"
   ],
   "extraPaths": [
-    "medicare"
+    "MedixoCare"
   ],
   "typeCheckingMode": "off",
   "reportMissingImports": "none",
