@@ -1,4 +1,4 @@
-# Pyrefly configuration for Medicare Django project
+# Pyrefly configuration for medixocare Django project
 # This tells Pyrefly to use the project's virtual environment interpreter
 # and to recognize the project structure correctly.
 
@@ -8,7 +8,7 @@ python_interpreter = ".venv/Scripts/python.exe"
 # so imports like `from accounts.models import X` resolve correctly
 search_path = [
     ".",
-    "medicare",
+    "medixocare",
 ]
 
 # Exclude non-source directories from type checking

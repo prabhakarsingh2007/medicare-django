@@ -103,7 +103,7 @@ def notify_appointment_booked(appointment):
     )
 
     sms_text = (
-        f"MediCare: Appointment booked with Dr. {appointment.doctor.name} on "
+        f"medixocare: Appointment booked with Dr. {appointment.doctor.name} on "
         f"{appointment.date} {appointment.time}. Status: {appointment.status}."
     )
 
@@ -120,7 +120,7 @@ def notify_appointment_confirmed(appointment):
         "Please arrive 10 minutes early."
     )
 
-    sms_text = f"MediCare: Appointment confirmed with Dr. {appointment.doctor.name} on {appointment.date} {appointment.time}."
+    sms_text = f"medixocare: Appointment confirmed with Dr. {appointment.doctor.name} on {appointment.date} {appointment.time}."
     send_email_notification(subject, body, [appointment.email, appointment.user.email if appointment.user else None])
     send_sms_notification(appointment.phone, sms_text)
 
@@ -134,6 +134,6 @@ def notify_appointment_cancelled(appointment, cancelled_by="system"):
         "Please rebook a new slot if required."
     )
 
-    sms_text = f"MediCare: Your appointment on {appointment.date} {appointment.time} is cancelled."
+    sms_text = f"medixocare: Your appointment on {appointment.date} {appointment.time} is cancelled."
     send_email_notification(subject, body, [appointment.email, appointment.user.email if appointment.user else None])
     send_sms_notification(appointment.phone, sms_text)

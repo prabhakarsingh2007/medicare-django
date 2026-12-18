@@ -1,4 +1,4 @@
-# Medicare Django Healthcare Platform
+# medixocare Django Healthcare Platform
 
 A comprehensive, production-grade Django healthcare platform offering patient registration, doctor scheduling, consultation bookings, secure payment integration, Electronic Health Records (EHR), pharmacy management, pathology laboratory bookings, and multi-channel notifications.
 
@@ -38,7 +38,7 @@ The application is optimized for both local development and production environme
 ## 📁 Repository Structure
 
 ```
-├── medicare/                  # Django project root
+├── medixocare/                  # Django project root
 │   ├── accounts/              # User profiles & authentication
 │   ├── appointments/          # Booking and scheduling logic
 │   ├── core/                  # Landing pages & templates
@@ -49,7 +49,7 @@ The application is optimized for both local development and production environme
 │   ├── pathology/             # Laboratory tests & report models
 │   ├── payments/              # Razorpay gateways & payment logs
 │   ├── pharmacy/              # Medicine inventory & prescriptions
-│   ├── medicare/              # Main settings and routing package
+│   ├── medixocare/              # Main settings and routing package
 │   │   ├── settings.py        # Settings configuration
 │   │   └── urls.py            # Root URL router
 │   ├── wsgi/                  # WSGI package entry point (Gunicorn-compatible)
@@ -59,14 +59,14 @@ The application is optimized for both local development and production environme
 ├── Procfile                   # Production web server configuration
 ├── pyrefly.toml               # Formatter/linter config
 ├── pyrightconfig.json         # Pyright static analysis config
-└── requirements.txt           # Main requirements pointing to medicare/requirements.txt
+└── requirements.txt           # Main requirements pointing to medixocare/requirements.txt
 ```
 
 ---
 
 ## ⚙️ Local Development Setup
 
-Follow these steps to run the Medicare application locally:
+Follow these steps to run the medixocare application locally:
 
 ### 1. Prerequisites
 - Python 3.10+ installed
@@ -92,11 +92,11 @@ pip install -r requirements.txt
 ```
 
 ### 4. Configure Environment Variables
-Create a `.env` file inside the `medicare/` subdirectory:
+Create a `.env` file inside the `medixocare/` subdirectory:
 ```ini
 DEBUG=True
 SECRET_KEY=dev-secret-key-change-in-production
-# DATABASE_URL=postgresql://user:password@localhost:5432/medicare  # Optional, falls back to SQLite if empty
+# DATABASE_URL=postgresql://user:password@localhost:5432/medixocare  # Optional, falls back to SQLite if empty
 
 # Razorpay Integration
 RAZORPAY_KEY_ID=your_razorpay_key_id
@@ -116,7 +116,7 @@ FAST2SMS_API_KEY=your_fast2sms_key
 ### 5. Apply Migrations & Collect Static Files
 ```bash
 # Navigate to Django project root
-cd medicare
+cd medixocare
 
 # Apply database schema migrations
 python manage.py migrate
@@ -133,12 +133,12 @@ Visit the application at `http://127.0.0.1:8000/`.
 
 ## ☁️ Render Deployment Guide
 
-The Medicare project is fully pre-configured to build and run on Render.
+The medixocare project is fully pre-configured to build and run on Render.
 
 ### 1. Build and Start Parameters
 Set the following options in your Render Web Service settings:
 - **Build Command**: `./build.sh`
-- **Start Command**: `gunicorn --chdir medicare medicare.wsgi`
+- **Start Command**: `gunicorn --chdir medixocare medixocare.wsgi`
 
 ### 2. Environment Variables Checklist
 Configure these variables in the **Environment** tab of the Render Service Dashboard:
