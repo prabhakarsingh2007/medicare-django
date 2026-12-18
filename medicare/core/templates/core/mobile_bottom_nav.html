@@ -1,0 +1,161 @@
+{% with url_name=request.resolver_match.url_name|default:"" %}
+<nav aria-label="Mobile Bottom Navigation"
+     class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-lg border-t border-slate-200/90 shadow-[0_-6px_24px_rgba(15,23,42,0.08)]"
+     style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+    <div class="grid grid-cols-5 h-16 max-w-lg mx-auto px-1">
+        {% if user.is_authenticated %}
+            {% if user.is_superuser or user.hospital_admin_profile.is_active %}
+                <!-- Admin Bottom Nav -->
+                <a href="{% url 'home' %}"
+                   class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'home' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                    <span class="px-2.5 py-1 rounded-full {% if url_name == 'home' %}bg-blue-50{% endif %}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    </span>
+                    <span>Home</span>
+                </a>
+                <a href="{% url 'admin-dashboard' %}"
+                   class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'admin-dashboard' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                    <span class="px-2.5 py-1 rounded-full {% if url_name == 'admin-dashboard' %}bg-blue-50{% endif %}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                    </span>
+                    <span>Admin</span>
+                </a>
+                <a href="{% url 'view_doctor' %}"
+                   class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'view_doctor' or url_name == 'add_doctor' or url_name == 'edit_doctor' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                    <span class="px-2.5 py-1 rounded-full {% if url_name == 'view_doctor' or url_name == 'add_doctor' or url_name == 'edit_doctor' %}bg-blue-50{% endif %}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    </span>
+                    <span>Doctors</span>
+                </a>
+                <a href="{% url 'view_appointment' %}"
+                   class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'view_appointment' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                    <span class="px-2.5 py-1 rounded-full {% if url_name == 'view_appointment' %}bg-blue-50{% endif %}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </span>
+                    <span>Bookings</span>
+                </a>
+                <a href="{% url 'payment_history' %}"
+                   class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'payment_history' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                    <span class="px-2.5 py-1 rounded-full {% if url_name == 'payment_history' %}bg-blue-50{% endif %}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    </span>
+                    <span>Payments</span>
+                </a>
+
+            {% elif user.is_staff %}
+                <!-- Doctor Bottom Nav -->
+                <a href="{% url 'home' %}"
+                   class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'home' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                    <span class="px-2.5 py-1 rounded-full {% if url_name == 'home' %}bg-blue-50{% endif %}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    </span>
+                    <span>Home</span>
+                </a>
+                <a href="{% url 'doctor_dashboard' %}"
+                   class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'doctor_dashboard' or url_name == 'doctor_reschedule_appointment' or url_name == 'doctor_ehr_list' or url_name == 'doctor_ehr_add' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                    <span class="px-2.5 py-1 rounded-full {% if url_name == 'doctor_dashboard' or url_name == 'doctor_reschedule_appointment' or url_name == 'doctor_ehr_list' or url_name == 'doctor_ehr_add' %}bg-blue-50{% endif %}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    </span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="{% url 'about' %}"
+                   class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'about' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                    <span class="px-2.5 py-1 rounded-full {% if url_name == 'about' %}bg-blue-50{% endif %}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </span>
+                    <span>About</span>
+                </a>
+                <a href="{% url 'contact' %}"
+                   class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'contact' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                    <span class="px-2.5 py-1 rounded-full {% if url_name == 'contact' %}bg-blue-50{% endif %}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </span>
+                    <span>Contact</span>
+                </a>
+                <a href="{% url 'logout' %}"
+                   class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-rose-500 hover:text-rose-600 transition-colors">
+                    <span class="px-2.5 py-1 rounded-full">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    </span>
+                    <span>Logout</span>
+                </a>
+
+            {% else %}
+                <!-- Patient Bottom Nav -->
+                <a href="{% url 'home' %}"
+                   class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'home' or url_name == 'hospital_detail' or url_name == 'specialist_doctors' or url_name == 'doctor_profile' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                    <span class="px-2.5 py-1 rounded-full {% if url_name == 'home' or url_name == 'hospital_detail' or url_name == 'specialist_doctors' or url_name == 'doctor_profile' %}bg-blue-50{% endif %}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    </span>
+                    <span>Home</span>
+                </a>
+                <a href="{% url 'my_appointments' %}"
+                   class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'my_appointments' or url_name == 'book_appointment' or url_name == 'edit_appointment' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                    <span class="px-2.5 py-1 rounded-full {% if url_name == 'my_appointments' or url_name == 'book_appointment' or url_name == 'edit_appointment' %}bg-blue-50{% endif %}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </span>
+                    <span>Bookings</span>
+                </a>
+                <a href="{% url 'patient_ehr_list' %}"
+                   class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'patient_ehr_list' or url_name == 'patient_ehr_upload' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                    <span class="px-2.5 py-1 rounded-full {% if url_name == 'patient_ehr_list' or url_name == 'patient_ehr_upload' %}bg-blue-50{% endif %}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    </span>
+                    <span>Records</span>
+                </a>
+                <a href="{% url 'patient_dashboard' %}"
+                   class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'patient_dashboard' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                    <span class="px-2.5 py-1 rounded-full {% if url_name == 'patient_dashboard' %}bg-blue-50{% endif %}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                    </span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="{% url 'patient_profile' %}"
+                   class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'patient_profile' or url_name == 'complete_profile' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                    <span class="px-2.5 py-1 rounded-full {% if url_name == 'patient_profile' or url_name == 'complete_profile' %}bg-blue-50{% endif %}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    </span>
+                    <span>Profile</span>
+                </a>
+            {% endif %}
+        {% else %}
+            <!-- Guest Bottom Nav -->
+            <a href="{% url 'home' %}"
+               class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'home' or url_name == 'hospital_detail' or url_name == 'specialist_doctors' or url_name == 'doctor_profile' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                <span class="px-2.5 py-1 rounded-full {% if url_name == 'home' or url_name == 'hospital_detail' or url_name == 'specialist_doctors' or url_name == 'doctor_profile' %}bg-blue-50{% endif %}">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                </span>
+                <span>Home</span>
+            </a>
+            <a href="{% url 'about' %}"
+               class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'about' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                <span class="px-2.5 py-1 rounded-full {% if url_name == 'about' %}bg-blue-50{% endif %}">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </span>
+                <span>About</span>
+            </a>
+            <a href="{% url 'contact' %}"
+               class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'contact' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                <span class="px-2.5 py-1 rounded-full {% if url_name == 'contact' %}bg-blue-50{% endif %}">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </span>
+                <span>Contact</span>
+            </a>
+            <a href="{% url 'login' %}"
+               class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'login' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                <span class="px-2.5 py-1 rounded-full {% if url_name == 'login' %}bg-blue-50{% endif %}">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                </span>
+                <span>Sign In</span>
+            </a>
+            <a href="{% url 'register' %}"
+               class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-colors {% if url_name == 'register' or url_name == 'verify_otp' or url_name == 'complete_registration' %}text-blue-600{% else %}text-slate-500 hover:text-blue-600{% endif %}">
+                <span class="px-2.5 py-1 rounded-full {% if url_name == 'register' or url_name == 'verify_otp' or url_name == 'complete_registration' %}bg-blue-50{% endif %}">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                </span>
+                <span>Register</span>
+            </a>
+        {% endif %}
+    </div>
+</nav>
+{% endwith %}

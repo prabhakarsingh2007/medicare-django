@@ -2,28 +2,28 @@
 
 {% block admin_content %}
 
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
-    <h1 class="text-3xl font-black text-slate-800 tracking-tight">Manage Appointments</h1>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 sm:mb-10">
+    <h1 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">Manage Appointments</h1>
     
-    <form method="GET" action="{% url 'view_appointment' %}" class="flex flex-wrap items-center gap-3">
-        <select name="status_filter" class="px-4 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white shadow-sm">
+    <form method="GET" action="{% url 'view_appointment' %}" class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-3 w-full lg:w-auto">
+        <select name="status_filter" class="w-full lg:w-auto px-4 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white shadow-sm">
             <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active Only</option>
             <option value="cancelled" {% if status_filter == 'cancelled' %}selected{% endif %}>Cancelled Only</option>
             <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All Appointments</option>
         </select>
 
         <input type="date" name="date_filter" value="{{ date_filter }}"
-               class="px-4 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white shadow-sm">
+               class="w-full lg:w-auto px-4 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white shadow-sm">
         
-        <div class="relative">
+        <div class="relative w-full sm:col-span-2 lg:w-64">
             <input type="text" name="search" placeholder="Patient or Doctor name..." value="{{ search_query }}"
-                   class="pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none w-64 shadow-sm bg-white">
+                   class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none shadow-sm bg-white">
             <svg class="w-4 h-4 absolute left-3 top-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-width="2.5"/>
             </svg>
         </div>
 
-        <button type="submit" class="bg-slate-900 text-white px-6 py-2 rounded-xl text-sm font-bold hover:bg-blue-600 transition shadow-lg shadow-blue-100">
+        <button type="submit" class="w-full sm:w-auto bg-slate-900 text-white px-6 py-2 rounded-xl text-sm font-bold hover:bg-blue-600 transition shadow-lg shadow-blue-100">
             Apply
         </button>
         
@@ -38,18 +38,18 @@
 <div class="space-y-12">
     {% for group in appointments_by_date %}
         <div class="date-section">
-            <div class="flex items-center gap-4 mb-6">
-                <h2 class="text-sm font-black text-blue-700 bg-blue-50 px-5 py-2 rounded-2xl border border-blue-100 flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-6">
+                <h2 class="text-sm font-black text-blue-700 bg-blue-50 px-4 sm:px-5 py-2 rounded-2xl border border-blue-100 flex items-center gap-2">
                     <span class="text-lg">📅</span> {{ group.grouper }} 
                 </h2>
-                <div class="flex-grow h-px bg-slate-200"></div>
+                <div class="flex-grow h-px bg-slate-200 hidden sm:block"></div>
                 <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">{{ group.list|length }} Appointments</span>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 {% for appointment in group.list %}
-                <div class="bg-white rounded-[2rem] shadow-sm border border-slate-100 p-6 hover:shadow-2xl hover:shadow-blue-900/5 transition-all duration-500 group">
-                    <div class="flex justify-between items-start mb-4">
+                <div class="bg-white rounded-3xl sm:rounded-[2rem] shadow-sm border border-slate-100 p-5 sm:p-6 hover:shadow-2xl hover:shadow-blue-900/5 transition-all duration-500 group">
+                    <div class="flex flex-wrap justify-between items-start gap-2 mb-4">
                         <div>
                             <h3 class="text-lg font-black text-slate-800 group-hover:text-blue-600 transition-colors">{{ appointment.name }}</h3>
                             <p class="text-xs font-bold text-slate-400 mt-1 uppercase tracking-tight">Dr. {{ appointment.doctor.name }}</p>
@@ -88,7 +88,7 @@
             </div>
         </div>
     {% empty %}
-        <div class="text-center py-24 bg-white rounded-[3rem] border-2 border-dashed border-slate-200">
+        <div class="text-center py-14 sm:py-24 px-4 bg-white rounded-3xl sm:rounded-[3rem] border-2 border-dashed border-slate-200">
             <div class="text-5xl mb-4">🔎</div>
             <h3 class="text-xl font-black text-slate-800">No Appointments Found</h3>
             <p class="text-slate-400 font-bold uppercase tracking-widest text-[10px] mt-2">Try changing your filters or search terms.</p>

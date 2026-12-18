@@ -1,18 +1,18 @@
 {% extends "dashboard/adminbase.html" %}
 {% block admin_content %}
 
-<div class="p-6 bg-slate-50 min-h-screen font-sans flex items-center justify-center">
+<div class="py-2 sm:py-6 font-sans flex items-center justify-center">
     <div class="max-w-xl w-full">
         
-        <div class="mb-8 flex flex-col items-center">
-            <div class="w-16 h-16 bg-blue-600 text-white rounded-3xl flex items-center justify-center shadow-xl shadow-blue-200 mb-4">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="mb-6 sm:mb-8 flex flex-col items-center text-center">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-600 text-white rounded-2xl sm:rounded-3xl flex items-center justify-center shadow-xl shadow-blue-200 mb-4">
+                <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
-            <h2 class="text-3xl font-black text-slate-800 tracking-tight">New Specialist</h2>
-            <p class="text-slate-500 font-medium">Create a Specialist for your expert doctors</p>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">New Specialist</h2>
+            <p class="text-slate-500 font-medium text-sm sm:text-base">Create a Specialist for your expert doctors</p>
         </div>
 
-        <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-blue-100/50 border border-white p-8 md:p-10">
+        <div class="bg-white rounded-3xl sm:rounded-[2.5rem] shadow-2xl shadow-blue-100/50 border border-white p-5 sm:p-8 md:p-10">
             {% if messages %}
                 {% for message in messages %}
                 <div class="mb-6 p-4 rounded-2xl text-sm font-bold flex items-center gap-3 {% if message.tags == 'error' %} bg-rose-50 text-rose-600 {% else %} bg-emerald-50 text-emerald-600 {% endif %}">

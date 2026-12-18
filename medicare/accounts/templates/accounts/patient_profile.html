@@ -1,21 +1,21 @@
 {% extends "core/base.html" %}
 {% block content %}
 
-<div class="min-h-screen bg-gradient-to-b from-slate-100 via-cyan-50 to-white py-10 px-4">
+<div class="min-h-screen bg-gradient-to-b from-slate-100 via-cyan-50 to-white py-6 sm:py-10 px-4">
     <div class="max-w-6xl mx-auto">
-        <div class="flex items-center justify-between gap-3 mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
             <div>
-                <h2 class="text-3xl font-black text-slate-800 tracking-tight">My Patient Profile</h2>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">My Patient Profile</h2>
                 <p class="text-sm text-slate-500 mt-1">Save karte hi yahi page par updated details show hongi.</p>
             </div>
-            <a href="{% url 'patient_dashboard' %}" class="inline-flex items-center gap-2 bg-white border border-slate-200 text-slate-700 px-4 py-2 rounded-xl font-semibold shadow-sm hover:bg-slate-50 transition">
+            <a href="{% url 'patient_dashboard' %}" class="inline-flex items-center justify-center gap-2 bg-white border border-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold shadow-sm hover:bg-slate-50 transition w-full sm:w-auto">
                 <span>&larr;</span>
                 Back to Dashboard
             </a>
         </div>
 
         <div class="grid lg:grid-cols-3 gap-6">
-            <div class="lg:col-span-2 bg-white/90 backdrop-blur rounded-2xl shadow-lg border border-slate-100 p-6 md:p-8">
+            <div class="lg:col-span-2 bg-white/90 backdrop-blur rounded-2xl shadow-lg border border-slate-100 p-4 sm:p-6 md:p-8">
                 <form method="POST" enctype="multipart/form-data" class="space-y-6">
                     {% csrf_token %}
 
@@ -86,19 +86,19 @@
                 </form>
             </div>
 
-            <div class="bg-gradient-to-br from-slate-900 to-cyan-900 text-white rounded-2xl shadow-xl p-6 h-fit sticky top-24">
+            <div class="bg-gradient-to-br from-slate-900 to-cyan-900 text-white rounded-2xl shadow-xl p-5 sm:p-6 h-fit lg:sticky lg:top-24">
                 <p class="text-xs uppercase tracking-[0.2em] text-cyan-200">Current Saved Profile</p>
                 <div class="mt-4 flex items-center gap-3">
                     {% if patient.profile_pic %}
-                    <img src="{{ patient.profile_pic.url }}" alt="Profile" class="w-14 h-14 rounded-full object-cover border border-white/30" />
+                    <img src="{{ patient.profile_pic.url }}" alt="Profile" class="w-14 h-14 rounded-full object-cover border border-white/30 shrink-0" />
                     {% else %}
-                    <div class="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center font-black text-xl">
+                    <div class="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center font-black text-xl shrink-0">
                         {{ patient.name|default:user.username|first|upper }}
                     </div>
                     {% endif %}
-                    <div>
-                        <h3 class="text-lg font-bold">{{ patient.name|default:user.get_full_name|default:user.username }}</h3>
-                        <p class="text-cyan-100 text-sm">{{ patient.email|default:user.email }}</p>
+                    <div class="min-w-0">
+                        <h3 class="text-lg font-bold truncate">{{ patient.name|default:user.get_full_name|default:user.username }}</h3>
+                        <p class="text-cyan-100 text-sm break-all">{{ patient.email|default:user.email }}</p>
                     </div>
                 </div>
 

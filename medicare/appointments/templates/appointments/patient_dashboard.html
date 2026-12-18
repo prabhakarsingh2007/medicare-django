@@ -2,38 +2,38 @@
 
 {% block content %}
 
-<div class="min-h-screen bg-[#f8fafc] py-10 px-4">
+<div class="min-h-screen bg-[#f8fafc] py-6 sm:py-10 px-4">
 
     <div class="max-w-6xl mx-auto">
 
         {% if not profile_complete %}
-        <div class="mb-6 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4">
+        <div class="mb-6 rounded-2xl border border-amber-200 bg-amber-50 px-4 sm:px-5 py-4">
             <p class="text-sm font-semibold text-amber-800">Your appointment is booked. Please complete your profile (name, phone, age, gender) for faster future bookings.</p>
             <a href="{% url 'complete_profile' %}" class="inline-block mt-3 text-sm font-bold text-amber-700 hover:text-amber-900">Complete Profile</a>
         </div>
         {% endif %}
 
-        <div class="bg-white rounded-2xl shadow-md p-5 mb-8 flex items-center gap-4">
+        <div class="bg-white rounded-2xl shadow-md p-4 sm:p-5 mb-6 sm:mb-8 flex items-center gap-3 sm:gap-4">
             {% if patient.profile_pic %}
-            <img src="{{ patient.profile_pic.url }}" alt="Profile" class="w-16 h-16 rounded-full object-cover border" />
+            <img src="{{ patient.profile_pic.url }}" alt="Profile" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border shrink-0" />
             {% else %}
-            <div class="w-16 h-16 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xl">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xl shrink-0">
                 {{ patient.name|default:user.username|first|upper }}
             </div>
             {% endif %}
-            <div>
-                <h2 class="text-lg font-bold text-gray-800">{{ patient.name|default:user.get_full_name|default:user.username }}</h2>
-                <p class="text-sm text-gray-500">{{ patient.email|default:user.email }}</p>
+            <div class="min-w-0">
+                <h2 class="text-base sm:text-lg font-bold text-gray-800 truncate">{{ patient.name|default:user.get_full_name|default:user.username }}</h2>
+                <p class="text-xs sm:text-sm text-gray-500 break-all">{{ patient.email|default:user.email }}</p>
                 <p class="text-xs text-gray-400">Phone: {{ patient.phone|default:"Not added" }}</p>
             </div>
         </div>
 
         <!-- Heading -->
-        <h1 class="text-2xl sm:text-3xl font-bold mb-8 text-gray-800">
+        <h1 class="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-gray-800">
             Welcome Patient 👋
         </h1>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
             <div class="bg-white rounded-2xl shadow p-4">
                 <p class="text-xs text-gray-500">Name</p>
                 <p class="text-sm font-bold text-gray-800 mt-1">{{ patient.name|default:"Not added" }}</p>
@@ -53,7 +53,7 @@
         </div>
 
         <!-- Dashboard Cards -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
 
             <!-- Book Appointment -->
             <a href="{% url "home" %}"
@@ -148,7 +148,24 @@
             </div>
 
             {% if appointments %}
-            <div class="overflow-x-auto">
+            <!-- Mobile Cards -->
+            <div class="md:hidden divide-y divide-gray-100">
+                {% for appointment in appointments|slice:":6" %}
+                <div class="p-4 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="font-bold text-gray-800 text-sm truncate">Dr. {{ appointment.doctor.name }}</p>
+                        <p class="text-xs text-gray-500 mt-0.5">{{ appointment.date }} • {{ appointment.time }}</p>
+                    </div>
+                    <span class="shrink-0 inline-flex px-2.5 py-1 rounded-full text-xs font-semibold
+                        {% if appointment.status == 'Confirmed' %}bg-emerald-100 text-emerald-700{% elif appointment.status == 'Cancelled' %}bg-rose-100 text-rose-700{% elif appointment.status == 'Completed' %}bg-blue-100 text-blue-700{% else %}bg-amber-100 text-amber-700{% endif %}">
+                        {{ appointment.status }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Desktop Table -->
+            <div class="hidden md:block overflow-x-auto">
                 <table class="min-w-full text-sm">
                     <thead class="bg-gray-50 text-gray-600">
                         <tr>

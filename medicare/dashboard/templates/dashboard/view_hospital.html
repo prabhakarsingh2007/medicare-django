@@ -2,18 +2,55 @@
 
 {% block admin_content %}
 <div>
-    <div class="mb-8 flex items-center justify-between gap-3">
+    <div class="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
             <h1 class="text-2xl font-black text-slate-800">Hospitals</h1>
             <p class="text-slate-500 text-sm">Manage all hospital branches.</p>
         </div>
-        <a href="{% url 'add_hospital' %}" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition flex items-center gap-2">
+        <a href="{% url 'add_hospital' %}" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition flex items-center justify-center gap-2 w-full sm:w-auto">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
             Add Hospital
         </a>
     </div>
 
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <!-- Mobile Cards -->
+    <div class="md:hidden space-y-3 mb-4">
+        {% for h in hospitals %}
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                    <p class="font-bold text-slate-800 truncate">{{ h.name }}</p>
+                    <p class="text-xs text-slate-400 font-mono truncate">/{{ h.slug }}</p>
+                </div>
+                <a href="{% url 'toggle_hospital_status' pk=h.id %}"
+                   class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold {% if h.is_active %}bg-green-100 text-green-700{% else %}bg-slate-100 text-slate-500{% endif %}">
+                    <span class="w-2 h-2 rounded-full {% if h.is_active %}bg-green-500{% else %}bg-slate-400{% endif %}"></span>
+                    {% if h.is_active %}Active{% else %}Inactive{% endif %}
+                </a>
+            </div>
+            <div class="text-xs text-slate-600 space-y-1">
+                <p>📞 {{ h.phone|default:"—" }}</p>
+                <p class="break-all">✉️ {{ h.email|default:"—" }}</p>
+                {% if h.address %}<p class="text-slate-500">{{ h.address }}</p>{% endif %}
+            </div>
+            <div class="flex items-center gap-3 pt-2 border-t border-slate-100 text-xs font-bold">
+                <a href="{% url 'edit_hospital' pk=h.id %}" class="text-blue-600">Edit</a>
+                <span class="text-slate-200">|</span>
+                <a href="{% url 'hospital_detail' slug=h.slug %}" target="_blank" class="text-slate-600">View</a>
+                <span class="text-slate-200">|</span>
+                <a href="{% url 'delete_hospital' pk=h.id %}" onclick="return confirm('Delete {{ h.name }}? This cannot be undone.')" class="text-red-600">Delete</a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <span class="text-4xl block mb-2">🏥</span>
+            <p class="text-slate-400 font-semibold text-sm">No hospitals found.</p>
+            <a href="{% url 'add_hospital' %}" class="text-blue-600 font-bold hover:underline text-xs mt-2 inline-block">Add your first hospital →</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left">
                 <thead class="bg-slate-50 border-b border-slate-200">

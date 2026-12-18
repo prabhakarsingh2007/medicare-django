@@ -1,15 +1,15 @@
 <header class="sticky top-0 z-50 transition-all duration-300">
     <nav class="bg-white/70 backdrop-blur-lg border-b border-gray-100 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
+            <div class="flex justify-between items-center h-16 sm:h-20">
 
-                <div class="flex items-center gap-2 group cursor-pointer">
-                    <div class="w-10 h-10 bg-gradient-to-tr from-blue-600 to-cyan-400 rounded-xl flex items-center justify-center shadow-lg group-hover:rotate-12 transition-transform">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="flex items-center gap-2 group cursor-pointer min-w-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 bg-gradient-to-tr from-blue-600 to-cyan-400 rounded-xl flex items-center justify-center shadow-lg group-hover:rotate-12 transition-transform shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
                         </svg>
                     </div>
-                    <a href="{% url 'home' %}" class="text-2xl font-black tracking-tight text-gray-800">
+                    <a href="{% url 'home' %}" class="text-xl sm:text-2xl font-black tracking-tight text-gray-800 truncate">
                         Medixo<span class="text-blue-600">Care</span>
                     </a>
                 </div>
@@ -52,32 +52,18 @@
                     {% endif %}
                 </div>
 
-                <!-- Mobile Navigation (Directly visible) -->
-                <div class="flex md:hidden items-center gap-3">
-                    <a href="{% url 'home' %}" class="text-gray-600 font-bold text-xs hover:text-blue-600 transition-colors">Home</a>
+                <!-- Mobile Top Bar Action (Primary navigation is in mobile bottom navbar) -->
+                <div class="flex md:hidden items-center gap-2 shrink-0">
                     {% if user.is_authenticated %}
-                        {% if user.is_superuser or user.hospital_admin_profile.is_active %}
-                            <a href="{% url 'admin-dashboard' %}" class="bg-blue-50 text-blue-600 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-blue-600 hover:text-white transition-all duration-300">
-                                Admin
-                            </a>
-                        {% elif user.is_staff %}
-                            <a href="{% url 'doctor_dashboard' %}" class="bg-indigo-50 text-indigo-600 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-indigo-600 hover:text-white transition-all duration-300">
-                                Doctor
-                            </a>
-                        {% else %}
-                            <a href="{% url 'patient_dashboard' %}" class="bg-green-50 text-green-600 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-green-600 hover:text-white transition-all duration-300">
-                                Profile
-                            </a>
-                        {% endif %}
                         <a href="{% url 'logout' %}" class="bg-rose-50 text-rose-600 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-rose-600 hover:text-white transition-all duration-300">
                             Logout
                         </a>
                     {% else %}
-                        <a href="{% url 'login' %}" class="text-gray-800 font-bold text-xs hover:text-blue-600 transition-colors">
+                        <a href="{% url 'login' %}" class="text-gray-800 font-bold text-xs px-2.5 py-1.5 hover:text-blue-600 transition-colors">
                             Sign In
                         </a>
-                        <a href="{% url 'register' %}" class="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-md shadow-blue-200 hover:bg-blue-700 hover:-translate-y-0.5 transition-all">
-                            Register
+                        <a href="{% url 'register' %}" class="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-md shadow-blue-200 hover:bg-blue-700 transition-all">
+                            Get Started
                         </a>
                     {% endif %}
                 </div>

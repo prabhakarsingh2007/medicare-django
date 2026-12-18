@@ -1,12 +1,15 @@
 {% extends "core/base.html" %}
 
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
 {% block content %}
 <div class="flex min-h-screen bg-[#f8fafc]">
 
-    <div id="sidebarOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-30 hidden lg:hidden"></div>
+    <div id="sidebarOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[55] hidden lg:hidden"></div>
 
     <aside id="sidebar"
-        class="fixed lg:sticky top-0 left-0 w-72 bg-slate-900 text-slate-300 min-h-screen flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out z-40 shadow-2xl shadow-blue-900/20">
+        class="fixed lg:sticky top-0 left-0 w-72 bg-slate-900 text-slate-300 h-screen flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out z-[60] lg:z-40 shadow-2xl shadow-blue-900/20">
         
         <div class="p-8 flex items-center gap-3">
             <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30">
@@ -66,6 +69,10 @@
             </div>
 
             <div class="pt-6">
+                <a href="{% url 'home' %}" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-300 hover:bg-slate-800 hover:text-white transition-all font-bold text-sm mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    View Website
+                </a>
                 {% if request.user.is_superuser %}
                 <a href="{% url 'change_admin_password' %}" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-blue-300 hover:bg-blue-500/10 transition-all font-bold text-sm mb-2">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 .55-.45 1-1 1s-1-.45-1-1 .45-1 1-1 1 .45 1 1zm6 0V9a6 6 0 10-12 0v2m10 0H8a2 2 0 00-2 2v5a2 2 0 002 2h8a2 2 0 002-2v-5a2 2 0 00-2-2z"></path></svg>
@@ -79,7 +86,7 @@
             </div>
         </nav>
 
-        <div class="p-6 border-t border-slate-800">
+        <div class="p-4 sm:p-6 pb-20 lg:pb-6 border-t border-slate-800">
             <div class="flex items-center gap-3 bg-slate-800/50 p-3 rounded-2xl border border-slate-700">
                 <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-xs text-white">AD</div>
                 <div class="overflow-hidden">
@@ -91,14 +98,17 @@
     </aside>
 
     <div class="flex-1 flex flex-col min-w-0">
-        <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-200 px-6 py-4 flex items-center justify-between lg:justify-end">
-            <button id="menuBtn" class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-            </button>
-            <div id="clock" class="text-xs font-bold text-slate-500 bg-slate-50 border border-slate-100 px-3 py-1.5 rounded-xl"></div>
+        <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between lg:justify-end gap-3">
+            <div class="flex items-center gap-3 lg:hidden min-w-0">
+                <button id="menuBtn" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition shrink-0" aria-label="Toggle Admin Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+                <span class="text-base font-black text-slate-800 tracking-tight truncate">Medixo<span class="text-blue-600">Care</span> Admin</span>
+            </div>
+            <div id="clock" class="text-xs font-bold text-slate-500 bg-slate-50 border border-slate-100 px-3 py-1.5 rounded-xl shrink-0"></div>
         </header>
 
-        <main class="p-6 lg:p-10">
+        <main class="p-4 sm:p-6 lg:p-10 pb-24 lg:pb-10">
             {% if messages %}
                 <div class="mb-6 space-y-3">
                     {% for message in messages %}

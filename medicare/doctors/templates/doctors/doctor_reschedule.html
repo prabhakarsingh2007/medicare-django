@@ -1,7 +1,7 @@
 {% extends "core/base.html" %}
 {% block content %}
-<div class="min-h-screen flex items-center justify-center bg-[#f8fafc] py-12 px-4">
-    <div class="max-w-md w-full bg-white rounded-3xl shadow-xl shadow-blue-100/30 p-8 border border-slate-100">
+<div class="min-h-screen flex items-center justify-center bg-[#f8fafc] py-8 sm:py-12 px-4">
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-xl shadow-blue-100/30 p-5 sm:p-8 border border-slate-100">
         <h2 class="text-2xl font-black mb-6 text-slate-800 tracking-tight text-center">Reschedule Appointment</h2>
         <form method="post" class="space-y-5">
             {% csrf_token %}

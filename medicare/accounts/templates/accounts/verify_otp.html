@@ -1,19 +1,19 @@
 {% extends "core/base.html" %}
 
 {% block content %}
-<div class="min-h-screen flex items-center justify-center bg-[#f8fafc] py-12 px-4 relative overflow-hidden">
+<div class="min-h-screen flex items-center justify-center bg-[#f8fafc] py-8 sm:py-12 px-4 relative overflow-hidden">
     
     <div class="absolute top-0 -left-4 w-72 h-72 bg-indigo-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
     <div class="absolute bottom-0 -right-4 w-72 h-72 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
 
     <div class="max-w-md w-full z-10">
-        <div class="bg-white/90 backdrop-blur-xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.1)] rounded-3xl p-8 border border-white">
+        <div class="bg-white/90 backdrop-blur-xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.1)] rounded-3xl p-5 sm:p-8 border border-white">
             
-            <div class="text-center mb-8">
-                <h1 class="text-3xl font-extrabold pb-2 leading-tight bg-gradient-to-r from-blue-700 to-indigo-500 bg-clip-text text-transparent inline-block">
+            <div class="text-center mb-6 sm:mb-8">
+                <h1 class="text-2xl sm:text-3xl font-extrabold pb-2 leading-tight bg-gradient-to-r from-blue-700 to-indigo-500 bg-clip-text text-transparent inline-block">
                     Verify Login OTP
                 </h1>
-                <p class="text-gray-500 text-sm mt-2">Enter the 6-digit OTP sent to your Email<br/><strong class="text-blue-600">{{ email }}</strong></p>
+                <p class="text-gray-500 text-sm mt-2">Enter the 6-digit OTP sent to your Email<br/><strong class="text-blue-600 break-all">{{ email }}</strong></p>
             </div>
 
             <form method="POST" action="{% url 'verify_otp' %}" class="space-y-5">
@@ -25,7 +25,7 @@
                     </label>
                     <div class="relative">
                         <input type="text" name="otp" placeholder="••••••" required pattern="\d{6}" maxlength="6"
-                               class="w-full px-4 py-4 text-center text-2xl tracking-[0.5em] font-bold bg-gray-50/50 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:bg-white focus:border-transparent outline-none transition-all">
+                               class="w-full px-4 py-4 text-center text-xl sm:text-2xl tracking-[0.3em] sm:tracking-[0.5em] font-bold bg-gray-50/50 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:bg-white focus:border-transparent outline-none transition-all">
                     </div>
                 </div>
 
