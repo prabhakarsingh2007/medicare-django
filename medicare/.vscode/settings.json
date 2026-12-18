@@ -2,7 +2,7 @@
   "python.defaultInterpreterPath": "C:\\Users\\pks95\\Desktop\\my project\\.venv\\Scripts\\python.exe",
   "python.pythonPath": "C:\\Users\\pks95\\Desktop\\my project\\.venv\\Scripts\\python.exe",
   "python.analysis.extraPaths": [
-    "C:\\Users\\pks95\\Desktop\\my project\\medixocare"
+    "C:\\Users\\pks95\\Desktop\\my project\\medicare"
   ],
   "python.analysis.typeCheckingMode": "off",
   "python.analysis.diagnosticMode": "off",

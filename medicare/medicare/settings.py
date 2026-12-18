@@ -96,7 +96,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-PROJECT_PACKAGE = __package__ or 'medixocare'
+PROJECT_PACKAGE = __package__ or 'medicare'
 ROOT_URLCONF = f'{PROJECT_PACKAGE}.urls'
 
 TEMPLATES = [

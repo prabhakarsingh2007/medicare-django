@@ -4,5 +4,5 @@ set -o errexit
 
 pip install -r requirements.txt
 
-python medixocare/manage.py collectstatic --no-input
-python medixocare/manage.py migrate
+python medicare/manage.py collectstatic --no-input
+python medicare/manage.py migrate

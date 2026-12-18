@@ -278,15 +278,15 @@ def login_view(request):
                 is_active=True,
             ).select_related('hospital').first()
 
-            if user.is_superuser:
+            if getattr(user, "is_superuser", False):
                 return redirect('admin-dashboard')
             elif admin_profile:
-                request.session["hospital_id"] = admin_profile.hospital_id
+                request.session["hospital_id"] = admin_profile.hospital.pk
                 return redirect('admin-dashboard')
             elif Doctor.objects.filter(user=user).exists():
-                doctor_profile = Doctor.objects.filter(user=user).only('hospital_id').first()
-                if doctor_profile and doctor_profile.hospital_id:
-                    request.session["hospital_id"] = doctor_profile.hospital_id
+                doctor_hospital_id = Doctor.objects.filter(user=user).values_list('hospital_id', flat=True).first()
+                if doctor_hospital_id:
+                    request.session["hospital_id"] = doctor_hospital_id
                 return redirect('doctor_dashboard')
             else:
                 return redirect('patient_dashboard')
@@ -348,7 +348,7 @@ def patient_profile(request):
                 for error in errors:
                     messages.error(request, f"{field.capitalize()}: {error}")
             for error in form.non_field_errors():
-                messages.error(request, error)
+                messages.error(request, str(error))
     else:
         form = PatientProfileForm(instance=patient, initial={
             'full_name': patient.name,
@@ -382,9 +382,9 @@ def complete_profile_view(request):
         else:
             for field, errors in form.errors.items():
                 for error in errors:
-                    messages.error(request, error)
+                    messages.error(request, str(error))
             for error in form.non_field_errors():
-                messages.error(request, error)
+                messages.error(request, str(error))
     else:
         form = PatientProfileCompleteForm(instance=patient)
         

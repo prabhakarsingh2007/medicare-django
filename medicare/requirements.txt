@@ -22,3 +22,4 @@ django-cloudinary-storage==0.3.0
 django-stubs==6.0.6
 django-stubs-ext==6.0.6
 types-reportlab==4.5.1.20260728
+types-requests==2.33.0.20261030
