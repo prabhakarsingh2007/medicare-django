@@ -99,7 +99,7 @@
             <div id="pane-qr" class="mt-6 space-y-5 hidden flex flex-col items-center">
                 <div class="bg-white p-3 rounded-2xl border border-slate-100 shadow-sm inline-block">
                     <!-- Dynamic UPI QR code generated from api.qrserver.com -->
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=medixocare@bank%26pn=medixocare%26am={{ amount }}%26cu=INR" 
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=medixocare@bank%26pn=MedixoCare%26am={{ amount }}%26cu=INR" 
                          alt="UPI QR Code" class="w-48 h-48 block">
                 </div>
                 
@@ -158,7 +158,7 @@ function openRazorpayUPI(upiVal) {
         amount: parseInt(amountInPaise, 10),
         currency: "INR",
         order_id: orderId,
-        name: "medixocare",
+        name: "MedixoCare",
         description: "Doctor Appointment Fee",
         prefill: {
             method: "upi",
@@ -188,7 +188,7 @@ function payWithOtherMethods() {
         amount: parseInt(amountInPaise, 10),
         currency: "INR",
         order_id: orderId,
-        name: "medixocare",
+        name: "MedixoCare",
         description: "Doctor Appointment Fee",
         handler: function (response) {
             const params = `?payment_id=${response.razorpay_payment_id}&order_id=${response.razorpay_order_id || orderId}&signature=${response.razorpay_signature}&doctor_id=${doctorId}&appointment_id=${appointmentId}`;

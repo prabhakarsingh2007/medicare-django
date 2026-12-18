@@ -115,7 +115,7 @@ def register_view(request):
         request.session['otp_expiry'] = pytime.time() + 600  # 10 minutes
         request.session['otp_next'] = request.GET.get('next') or request.POST.get('next') or ''
 
-        subject = "Your medixocare OTP Code"
+        subject = "Your MedixoCare OTP Code"
         body = f"Hello,\n\nYour login OTP is: {otp}\n\nThis code expires in 10 minutes."
         if send_email_notification(subject, body, [email]):
             messages.success(request, f"OTP sent to email {email}")
@@ -251,7 +251,7 @@ def login_view(request):
             request.session['otp_expiry'] = pytime.time() + 600
             request.session['otp_next'] = request.POST.get('next') or request.GET.get('next') or ''
 
-            subject = "Your medixocare OTP Code"
+            subject = "Your MedixoCare OTP Code"
             body = f"Hello,\n\nYour login OTP is: {otp}\n\nThis code expires in 10 minutes."
             if send_email_notification(subject, body, [email]):
                 messages.success(request, f"OTP sent to email {email}")

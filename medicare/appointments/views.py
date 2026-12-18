@@ -137,7 +137,7 @@ def book_appointment(request, slug):
                         'amount': amount_in_paise,
                         'currency': 'INR',
                         'order_id': order_id,
-                        'name': 'medixocare',
+                        'name': 'MedixoCare',
                         'description': 'Doctor Appointment Fee',
                         'prefill': {
                             'name': full_name,
@@ -344,7 +344,7 @@ def download_appointment_slip(request, id):
 
     pdf.setFillColor(colors.white)
     pdf.setFont("Helvetica-Bold", 26)
-    pdf.drawString(card_x + 18, height - card_y - 35, "medixocare")
+    pdf.drawString(card_x + 18, height - card_y - 35, "MedixoCare")
     pdf.setFont("Helvetica", 11)
     pdf.drawString(card_x + 18, height - card_y - 52, "Compassionate Care, Trusted Excellence")
 
