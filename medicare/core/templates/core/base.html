@@ -1,29 +1,57 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563eb">
     <title>{% block title %}MedixoCare - Book Top Online Doctor Appointments & Specialist Care{% endblock %}</title>
     
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32x32.png' %}">
+    <link rel="shortcut icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}">
+
     <!-- SEO Meta Tags -->
     <meta name="description" content="{% block meta_description %}Book doctor appointments online with leading specialists at MedixoCare. Find top-rated cardiologists, neurologists, gynecologists, and pediatricians.{% endblock %}">
     <meta name="keywords" content="{% block meta_keywords %}doctor appointment, online doctor booking, healthcare platform, find doctors near me, book doctor slot, MedixoCare{% endblock %}">
     <meta name="author" content="MedixoCare Team">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="{% block meta_robots %}index, follow{% endblock %}">
+    <link rel="canonical" href="{% block canonical_url %}https://medixocare.in{{ request.path }}{% endblock %}">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="{% url 'sitemap_xml' %}">
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:locale" content="en_IN">
     <meta property="og:title" content="{% block og_title %}MedixoCare - Book Top Online Doctor Appointments & Specialist Care{% endblock %}">
     <meta property="og:description" content="{% block og_description %}Book doctor appointments online with leading specialists at MedixoCare. Find top-rated cardiologists, neurologists, gynecologists, and pediatricians.{% endblock %}">
-    <meta property="og:image" content="{% block og_image %}https://medixocare.in/static/images/og-share.jpg{% endblock %}">
-    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:image" content="{% block og_image %}https://medixocare.in{% static 'images/og-share.jpg' %}{% endblock %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{% block og_image_alt %}MedixoCare - Book Top Online Doctor Appointments & Specialist Care{% endblock %}">
+    <meta property="og:url" content="https://medixocare.in{{ request.path }}">
     <meta property="og:site_name" content="MedixoCare">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{% block twitter_title %}MedixoCare - Book Top Online Doctor Appointments & Specialist Care{% endblock %}">
     <meta name="twitter:description" content="{% block twitter_description %}Book doctor appointments online with leading specialists at MedixoCare. Find top-rated cardiologists, neurologists, gynecologists, and pediatricians.{% endblock %}">
-    <meta name="twitter:image" content="{% block twitter_image %}https://medixocare.in/static/images/og-share.jpg{% endblock %}">
+    <meta name="twitter:image" content="{% block twitter_image %}https://medixocare.in{% static 'images/og-share.jpg' %}{% endblock %}">
+
+    {% block structured_data %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "MedicalOrganization",
+        "name": "MedixoCare",
+        "url": "https://medixocare.in/",
+        "logo": "https://medixocare.in{% static 'images/apple-touch-icon.png' %}",
+        "image": "https://medixocare.in{% static 'images/og-share.jpg' %}",
+        "description": "Online doctor appointment booking and healthcare management platform across India."
+    }
+    </script>
+    {% endblock %}
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

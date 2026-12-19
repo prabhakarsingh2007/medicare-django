@@ -1,4 +1,11 @@
 {% extends "core/base.html" %}
+{% block title %}Book Appointment with Dr. {{ doctor.name }} - MedixoCare{% endblock %}
+{% block meta_description %}Schedule an online appointment slot with Dr. {{ doctor.name }} ({{ doctor.specialist.name|default:"Specialist" }}) on MedixoCare. Consultation fee: ₹{{ doctor.fees|default:"500" }}.{% endblock %}
+{% block og_title %}Book Appointment with Dr. {{ doctor.name }} - MedixoCare{% endblock %}
+{% block og_description %}Choose your preferred date and 30-minute time slot with Dr. {{ doctor.name }} on MedixoCare.{% endblock %}
+{% block twitter_title %}Book Appointment with Dr. {{ doctor.name }} - MedixoCare{% endblock %}
+{% block twitter_description %}Choose your preferred date and 30-minute time slot with Dr. {{ doctor.name }} on MedixoCare.{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
 
 {% block content %}
 <div class="max-w-4xl mx-auto px-4 py-8 sm:py-14">

@@ -1,7 +1,30 @@
 {% extends "core/base.html" %}
 
 {% block title %}{{ hospital.name }} - Doctors List & Appointment Booking | MedixoCare{% endblock %}
-{% block meta_description %}Book appointments with top-rated doctors at {{ hospital.name }} via MedixoCare. View hospital address, specialist departments, and doctor fees.{% endblock %}
+{% block meta_description %}Book appointments with top-rated doctors at {{ hospital.name }} via MedixoCare. View hospital address, specialist departments, and doctor consultation fees.{% endblock %}
+{% block meta_keywords %}{{ hospital.name }}, {{ hospital.name }} doctors, book appointment {{ hospital.name }}, MedixoCare hospital{% endblock %}
+{% block og_title %}{{ hospital.name }} - Doctors & Specialists | MedixoCare{% endblock %}
+{% block og_description %}Explore {{ doctors.count }} doctors across {{ specialists.count }} specialties at {{ hospital.name }} and book online via MedixoCare.{% endblock %}
+{% block twitter_title %}{{ hospital.name }} - Doctors & Specialists | MedixoCare{% endblock %}
+{% block twitter_description %}Explore {{ doctors.count }} doctors across {{ specialists.count }} specialties at {{ hospital.name }} and book online via MedixoCare.{% endblock %}
+{% block structured_data %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Hospital",
+    "name": "{{ hospital.name|escapejs }}",
+    "url": "https://medixocare.in{{ request.path }}",
+    {% if hospital.address %}"address": "{{ hospital.address|escapejs }}",{% endif %}
+    {% if hospital.phone %}"telephone": "{{ hospital.phone|escapejs }}",{% endif %}
+    {% if hospital.email %}"email": "{{ hospital.email|escapejs }}",{% endif %}
+    "isPartOf": {
+        "@type": "MedicalOrganization",
+        "name": "MedixoCare",
+        "url": "https://medixocare.in/"
+    }
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <div class="bg-[#f8fafc] min-h-screen">

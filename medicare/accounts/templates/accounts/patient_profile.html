@@ -1,11 +1,14 @@
 {% extends "core/base.html" %}
+{% block title %}My Patient Profile - MedixoCare{% endblock %}
+{% block meta_description %}View and update your personal contact details, date of birth, address, and profile photo on MedixoCare.{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
 {% block content %}
 
 <div class="min-h-screen bg-gradient-to-b from-slate-100 via-cyan-50 to-white py-6 sm:py-10 px-4">
     <div class="max-w-6xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
             <div>
-                <h2 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">My Patient Profile</h2>
+                <h1 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">My Patient Profile</h1>
                 <p class="text-sm text-slate-500 mt-1">Save karte hi yahi page par updated details show hongi.</p>
             </div>
             <a href="{% url 'patient_dashboard' %}" class="inline-flex items-center justify-center gap-2 bg-white border border-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold shadow-sm hover:bg-slate-50 transition w-full sm:w-auto">

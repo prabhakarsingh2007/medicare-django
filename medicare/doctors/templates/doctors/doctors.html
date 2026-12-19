@@ -1,7 +1,12 @@
 {% extends "core/base.html" %}
 
 {% block title %}Find {{ specialist.name }} Doctors - MedixoCare Specialists{% endblock %}
-{% block meta_description %}Browse and book appointments with verified {{ specialist.name }} specialists at MedixoCare. View fees, qualifications, and patient reviews.{% endblock %}
+{% block meta_description %}Browse and book appointments with verified {{ specialist.name }} specialists at MedixoCare. View fees, qualifications, and experience before booking.{% endblock %}
+{% block meta_keywords %}{{ specialist.name }} doctors, best {{ specialist.name }} specialist, book {{ specialist.name }} appointment, MedixoCare{% endblock %}
+{% block og_title %}{{ specialist.name }} Specialists | MedixoCare{% endblock %}
+{% block og_description %}Book verified {{ specialist.name }} doctors online with instant slot selection at MedixoCare.{% endblock %}
+{% block twitter_title %}{{ specialist.name }} Specialists | MedixoCare{% endblock %}
+{% block twitter_description %}Book verified {{ specialist.name }} doctors online with instant slot selection at MedixoCare.{% endblock %}
 
 {% block content %}
 <div class="bg-slate-50 min-h-screen">
@@ -9,9 +14,9 @@
 
     <div class="text-center mb-10 sm:mb-16">
       <span class="text-blue-600 font-bold tracking-widest uppercase text-xs">Our Specialists</span>
-      <h2 class="text-3xl sm:text-4xl md:text-5xl pb-2 font-extrabold mt-3 bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl pb-2 font-extrabold mt-3 bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent">
         {{ specialist.name }} Doctors
-      </h2>
+      </h1>
       {% if current_hospital %}
       <div class="inline-flex flex-wrap justify-center items-center gap-2 mt-4 px-4 py-2 bg-blue-50 border border-blue-200 rounded-2xl sm:rounded-full max-w-full">
         <svg class="w-4 h-4 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M5 21V7l8-4 6 3v15M9 9h.01M9 13h.01M9 17h.01M14 9h.01M14 13h.01M14 17h.01"/></svg>

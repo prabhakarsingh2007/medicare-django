@@ -1,7 +1,25 @@
 {% extends "core/base.html" %}
 
 {% block title %}Dr. {{ doctor.name }} - {{ doctor.specialist.name }} Specialist | MedixoCare{% endblock %}
-{% block meta_description %}View Dr. {{ doctor.name }}'s profile, qualifications, experience, and consultation fees. Book your appointment online securely.{% endblock %}
+{% block meta_description %}View Dr. {{ doctor.name }}'s profile ({{ doctor.qualification }}, {{ doctor.experience }} years experience, ₹{{ doctor.fees|default:"500" }} fee) and book your appointment online at MedixoCare.{% endblock %}
+{% block meta_keywords %}Dr. {{ doctor.name }}, {{ doctor.specialist.name }}, {{ doctor.qualification }}, book doctor appointment, MedixoCare{% endblock %}
+{% block og_type %}profile{% endblock %}
+{% block og_title %}Dr. {{ doctor.name }} - {{ doctor.specialist.name }} Specialist | MedixoCare{% endblock %}
+{% block og_description %}Consultation fee ₹{{ doctor.fees|default:"500" }} • {{ doctor.experience }} years experience • Book online at MedixoCare.{% endblock %}
+{% block twitter_title %}Dr. {{ doctor.name }} - {{ doctor.specialist.name }} Specialist | MedixoCare{% endblock %}
+{% block twitter_description %}Consultation fee ₹{{ doctor.fees|default:"500" }} • {{ doctor.experience }} years experience • Book online at MedixoCare.{% endblock %}
+{% block structured_data %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Physician",
+    "name": "Dr. {{ doctor.name|escapejs }}",
+    "medicalSpecialty": "{{ doctor.specialist.name|escapejs }}",
+    "url": "https://medixocare.in{{ request.path }}",
+    "description": "{{ doctor.about|default:'Verified medical specialist on MedixoCare.'|escapejs }}"
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <div class="min-h-screen bg-gray-50 py-8 sm:py-12 px-4">
