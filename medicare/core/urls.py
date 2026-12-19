@@ -7,6 +7,7 @@ from core.views import (
     robots_txt,
     sitemap_xml,
     favicon_ico,
+    google_site_verification,
 )
 
 urlpatterns = [
@@ -17,4 +18,5 @@ urlpatterns = [
     path("robots.txt", robots_txt, name="robots_txt"),
     path("sitemap.xml", sitemap_xml, name="sitemap_xml"),
     path("favicon.ico", favicon_ico, name="favicon_ico"),
+    path("googleaf6e80428ae4c3fe.html", google_site_verification, name="google_site_verification"),
 ]

@@ -180,3 +180,10 @@ def sitemap_xml(request):
 
 def favicon_ico(request):
     return redirect(static("images/favicon.ico"), permanent=True)
+
+
+def google_site_verification(request):
+    return HttpResponse(
+        "google-site-verification: googleaf6e80428ae4c3fe.html",
+        content_type="text/html; charset=utf-8",
+    )
