@@ -1,5 +1,13 @@
 from django.urls import path
-from .views import home, about, contact, hospital_detail, robots_txt, sitemap_xml, favicon_ico
+from core.views import (
+    home,
+    about,
+    contact,
+    hospital_detail,
+    robots_txt,
+    sitemap_xml,
+    favicon_ico,
+)
 
 urlpatterns = [
     path("", home, name="home"),
